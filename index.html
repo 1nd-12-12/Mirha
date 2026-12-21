@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mirha ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#100e20;
+ color:#fff;
+ font-family:'Quicksand',sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 20% 20%,#654c9b55,transparent 40%),
+ radial-gradient(circle at 80% 80%,#db83b344,transparent 40%),
+ linear-gradient(145deg,#100e20,#211831,#151328);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+.page{
+ min-height:100vh;display:none;
+ padding:35px 20px;
+ align-items:center;justify-content:center;
+ text-align:center;
+ flex-direction:column;
+}
+.page.active{display:flex;animation:appear .8s ease}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.small{
+ color:#d8b9ff;letter-spacing:4px;
+ font-size:11px;text-transform:uppercase;
+ margin-bottom:22px;
+}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(48px,12vw,85px);
+ font-weight:500;
+ background:linear-gradient(120deg,#fff,#e8baff,#f7d5ec);
+ -webkit-background-clip:text;color:transparent;
+}
+h2{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,7vw,45px);
+ font-weight:500;margin-bottom:22px;
+}
+p{
+ color:#d6c9e6;
+ font-size:15px;line-height:2;
+ max-width:470px;margin:0 auto 20px;
+}
+.flower{
+ font-size:60px;
+ margin-bottom:20px;
+ animation:float 3s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}
+.btn{
+ border:1px solid #dcb5ff88;
+ background:linear-gradient(120deg,#aa76c9,#d18dbb);
+ color:#24152d;
+ border-radius:50px;
+ padding:14px 29px;
+ font-family:inherit;font-size:14px;
+ font-weight:700;cursor:pointer;
+ margin:10px 5px;
+ box-shadow:0 5px 30px #d18dbb33;
+ transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 35px #d18dbb66}
+.btn.secondary{
+ background:transparent;color:#f0d9ff;
+}
+.card{
+ width:100%;max-width:490px;
+ padding:30px 24px;
+ border:1px solid #ffffff20;
+ border-radius:25px;
+ background:linear-gradient(140deg,#ffffff13,#ffffff06);
+ backdrop-filter:blur(15px);
+ box-shadow:0 20px 70px #0004;
+ margin:15px 0;
+}
+.card .emoji{font-size:35px;margin-bottom:15px}
+.card h3{
+ font-family:'Playfair Display',serif;
+ font-size:24px;margin-bottom:12px;color:#f6dcff;
+}
+.highlight{color:#f2b9e8;font-weight:700}
+.line{
+ width:65px;height:2px;
+ background:#dba8ee;margin:22px auto;
+}
+.bigtext{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(26px,7vw,42px);
+ line-height:1.5;color:#f5d9ff;
+}
+.heart{font-size:24px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+footer{color:#a99ab7;font-size:11px;margin-top:25px}
+#popup{
+ position:fixed;inset:0;background:#0d0a19ed;
+ display:none;align-items:center;justify-content:center;
+ padding:20px;z-index:10;
+}
+.popupbox{
+ max-width:400px;width:100%;padding:35px 25px;
+ background:#29203a;border:1px solid #e4baff55;
+ border-radius:25px;text-align:center;
+}
+.floating{
+ position:fixed;bottom:-30px;
+ font-size:20px;pointer-events:none;
+ animation:rise 7s linear forwards;
+ z-index:5;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+ <div class="flower">🌷</div>
+ <div class="small">A little something for someone special</div>
+ <h1>Mirha ♡</h1>
+ <div class="line"></div>
+ <p>
+ Some people enter our lives unexpectedly...
+ and somehow make ordinary days a little more beautiful.
+ </p>
+ <p>And I think you're one of those people. ✨</p>
+ <button class="btn" onclick="next(2)">Open your little surprise ♡</button>
+ <footer>Made with a little friendship & lots of warmth</footer>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+ <div class="small">A little thought</div>
+ <div class="flower">🦋</div>
+ <h2>Hey, Mirha!</h2>
+ <p>
+ Pata hai? Kabhi kabhi life mein naye log milte hain,
+ aur unse baat karte karte pata hi nahi chalta
+ ki woh kab itne achhe dost ban gaye.
+ </p>
+ <p>
+ Hamari dosti bhi abhi nayi hai,
+ lekin meri ek chhoti si wish hai...
+ </p>
+ <div class="bigtext">Ye dosti kabhi purani na ho. 💗</div>
+ <button class="btn" onclick="next(3)">Aage dekho →</button>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+ <div class="small">Three little wishes</div>
+ <h2>For our friendship ✨</h2>
+
+ <div class="card">
+  <div class="emoji">🌸</div>
+  <h3>Always Stay Happy</h3>
+  <p>Chahe life mein kuch bhi ho, tumhari smile kabhi kam na ho.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🫶</div>
+  <h3>Never Become Strangers</h3>
+  <p>Time badle, situations badlein, lekin hum ek doosre ke liye ajnabi na banein.</p>
+ </div>
+
+ <div class="card">
+  <div class="emoji">🌙</div>
+  <h3>Make Beautiful Memories</h3>
+  <p>Itni saari yaadein banayein ki future mein unhe yaad karke smile aaye.</p>
+ </div>
+
+ <button class="btn" onclick="next(4)">One more thing ♡</button>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+ <div class="small">Something from my heart</div>
+ <div class="flower">💌</div>
+ <h2>Dear Mirha,</h2>
+ <div class="card">
+  <p>
+   Shayad abhi hum ek doosre ko zyada time se nahi jaante,
+   lekin main chahta hoon ki hamari dosti
+   sirf kuch dinon ki nahi ho.
+  </p>
+  <p>
+   Kabhi bina wajah hasi aaye toh saath hasna,
+   kabhi mood off ho toh ek doosre ko sunna,
+   kabhi narazgi ho toh baat karke suljha lena.
+  </p>
+  <p>
+   Main perfect dost hone ka promise nahi karta,
+   bas itna chahta hoon ki meri taraf se
+   tumhe kabhi dosti ki kami mehsoos na ho.
+  </p>
+  <p class="highlight">
+   You're a new friend, but I hope you'll be
+   a forever part of my life. 🥹
+  </p>
+ </div>
+ <button class="btn" onclick="next(5)">Last surprise →</button>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+ <div class="small">A tiny promise</div>
+ <div class="flower">🌌</div>
+ <h2>One promise, Mirha?</h2>
+ <div class="bigtext">
+ Let's never let this friendship fade away.
+ </div>
+ <div class="line"></div>
+ <p>
+ No matter how busy life gets,
+ let's always save a little space for our friendship.
+ </p>
+ <p>
+ No fake promises, no unnecessary expectations...
+ just a genuine friendship. ♡
+ </p>
+ <button class="btn" onclick="showPromise()">I promise 🫶</button>
+ <button class="btn secondary" onclick="next(6)">Read my final message</button>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page" id="p6">
+ <div class="small">To my new friend</div>
+ <div class="flower">🌷🦋🌷</div>
+ <h1 style="font-size:55px">Mirha ♡</h1>
+ <div class="line"></div>
+ <div class="bigtext">
+ Some friendships don't need years...
+ they just need genuine hearts.
+ </div>
+ <p style="margin-top:25px">
+ Thank you for becoming a part of my little world.
+ I hope our friendship stays beautiful,
+ silly, honest and forever.
+ </p>
+ <div class="heart">💗</div>
+ <h2 style="margin-top:15px">Friends, always?</h2>
+ <p>With lots of good wishes, from your new friend. ♡</p>
+ <button class="btn" onclick="location.reload()">Read it again ↻</button>
+ <footer>For Mirha, a friendship worth keeping. ✨</footer>
+</section>
+
+<div id="popup">
+ <div class="popupbox">
+  <div class="flower">🥹💗</div>
+  <h2>It's a promise!</h2>
+  <p>Then it's decided... no becoming strangers, okay Mirha? Let's make this friendship a beautiful forever story. 🫶</p>
+  <button class="btn" onclick="closePopup()">Always ♡</button>
+ </div>
+</div>
+
+<script>
+let current=1;
+
+function next(n){
+ document.getElementById('p'+current).classList.remove('active');
+ current=n;
+ document.getElementById('p'+current).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showPromise(){
+ document.getElementById('popup').style.display='flex';
+}
+function closePopup(){
+ document.getElementById('popup').style.display='none';
+ next(6);
+}
+
+// Starry sky
+const stars=document.getElementById('stars');
+for(let i=0;i<90;i++){
+ const s=document.createElement('div');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.width=(Math.random()*3+1)+'px';
+ s.style.height=s.style.width;
+ s.style.animationDelay=Math.random()*3+'s';
+ stars.appendChild(s);
+}
+
+// Floating friendship symbols
+const symbols=['♡','✿','✨','🦋','🌸'];
+setInterval(()=>{
+ const f=document.createElement('div');
+ f.className='floating';
+ f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ f.style.left=Math.random()*95+'%';
+ f.style.color='#f4c5ff';
+ f.style.fontSize=(15+Math.random()*15)+'px';
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),7000);
+},900);
+</script>
+</body>
+</html>
